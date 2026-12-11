@@ -1,0 +1,27 @@
+name: release-sign
+
+on:
+  workflow_run:
+    workflows: [platform-ci]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  sign:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [ledger-api, einvoice-gateway, bank-connect, assistant]
+    steps:
+      - uses: sigstore/cosign-installer@dc72c7d5c4d10cd6bcb8cf6e3fd625a9e5e537da # v3.7.0
+      - name: Sign image
+        run: cosign sign --yes --key env://COSIGN_PRIVATE_KEY "ghcr.io/tallvik-group/${{ matrix.service }}@${IMAGE_DIGEST}"
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+          IMAGE_DIGEST: ${{ github.event.workflow_run.head_sha }}

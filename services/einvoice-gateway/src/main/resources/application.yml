@@ -1,0 +1,14 @@
+server:
+  port: 8443
+tallvik:
+  peppol:
+    participant-scheme: iso6523-actorid-upis
+    access-point-id: POP000734
+    keystore: /etc/peppol/ap-keystore.p12
+    key-alias: tallvik-ap-2025
+    truststore: /etc/peppol/peppol-truststore.jks
+  ledger-api: https://ledger.internal.tallvik.example
+  assistant: https://assistant.internal.tallvik.example
+  attachments:
+    bucket: tallvik-invoice-attachments
+    max-bytes: 20971520

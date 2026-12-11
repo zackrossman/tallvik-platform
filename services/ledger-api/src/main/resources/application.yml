@@ -1,0 +1,22 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    url: ${LEDGER_DB_URL}
+    username: ${LEDGER_DB_USER}
+    password: ${LEDGER_DB_PASSWORD}
+tallvik:
+  service-token:
+    issuer: https://id.tallvik.example
+    audience: ledger-api
+  archive:
+    bucket: tallvik-year-end-archives
+    retention-years:
+      NO: 5
+      SE: 7
+      FI: 10
+  accounts:
+    signing-key-alias: annual-accounts-2023
+    published-keys-url: https://keys.tallvik.example/accounts
+  field-encryption:
+    kms-key-alias: alias/ledger-data

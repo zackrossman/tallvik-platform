@@ -1,0 +1,10 @@
+target/
+build/
+services/payroll-filing/bin/
+services/payroll-filing/obj/
+node_modules/
+cdk.out/
+.local/
+__pycache__/
+*.pyc
+.idea/
